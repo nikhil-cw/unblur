@@ -1,0 +1,14 @@
+/* The gated page content */
+html:not([data-unblur-off]) div.pointer-events-none.select-none[class*="blur-["] {
+  filter: none !important;
+  opacity: 1 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  pointer-events: auto !important;
+  user-select: text !important;
+}
+
+/* The "Verify your business" dialog on top of it */
+html:not([data-unblur-off]) div.pointer-events-none.select-none[class*="blur-["] + div:has(> [role="dialog"]) {
+  display: none !important;
+}

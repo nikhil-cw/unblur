@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Stitch Express Unblur",
+  "version": "1.1.0",
+  "description": "Removes the blur overlay and click blocking on express.stitch.money.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "commands": {
+    "toggle-unblur": {
+      "suggested_key": { "default": "Ctrl+Shift+U", "mac": "Command+Shift+U" },
+      "description": "Toggle unblur on Stitch Express"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://express.stitch.money/*"],
+      "css": ["unblur.css"],
+      "js": ["unblur.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
